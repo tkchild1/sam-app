@@ -130,6 +130,7 @@ jobs:
           sam package \
             --s3-bucket ${TESTING_ARTIFACTS_BUCKET} \
             --region ${TESTING_REGION} \
+            --no-resolve-s3 \
             --output-template-file packaged-testing.yaml
 
       - uses: actions/upload-artifact@v4
@@ -151,6 +152,7 @@ jobs:
           sam package \
             --s3-bucket ${PROD_ARTIFACTS_BUCKET} \
             --region ${PROD_REGION} \
+            --no-resolve-s3 \
             --output-template-file packaged-prod.yaml
 
       - uses: actions/upload-artifact@v4
